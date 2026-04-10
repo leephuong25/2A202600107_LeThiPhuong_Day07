@@ -1,8 +1,8 @@
 # Báo Cáo Lab 7: Embedding & Vector Store
 
-**Họ tên:** [Tên sinh viên]
-**Nhóm:** [Tên nhóm]
-**Ngày:** [Ngày nộp]
+**Họ tên:** Lê Thị Phương
+**Nhóm:** Nhóm 11-E402
+**Ngày:** 10/4/2026
 
 ---
 
@@ -11,7 +11,7 @@
 ### Cosine Similarity (Ex 1.1)
 
 **High cosine similarity nghĩa là gì?**
-> *Viết 1-2 câu:*
+
 High cosine similarity (giá trị gần tiến tới 1) nghĩa là hai vector chỉ về cùng một hướng trong không gian đa chiều, cho thấy hai văn bản có sự tương đồng lớn về ngữ nghĩa hoặc nội dung.
 **Ví dụ HIGH similarity:**
 - Sentence A: "Hôm nay trời nắng rực rỡ và rất nóng."
@@ -24,19 +24,22 @@ High cosine similarity (giá trị gần tiến tới 1) nghĩa là hai vector c
 - Tại sao khác: Hai câu thuộc 2 chủ đề hoàn toàn khác biệt, không có từ ngữ hay ngữ cảnh chung.
 
 **Tại sao cosine similarity được ưu tiên hơn Euclidean distance cho text embeddings?**
-> *Viết 1-2 câu:*
+
 Vì cosine similarity tập trung vào hướng của vector thay vì độ dài. Trong NLP, hai văn bản có độ dài khác nhau (một đoạn văn ngắn vs một trang giấy) nhưng cùng chủ đề sẽ có hướng tương tự nhau, trong khi Euclidean distance sẽ coi chúng là rất khác biệt vì khoảng cách giữa các điểm mút vector rất xa.
 ### Chunking Math (Ex 1.2)
 
 **Document 10,000 ký tự, chunk_size=500, overlap=50. Bao nhiêu chunks?**
 > *Trình bày phép tính:* 
 num_chunks = ceil((doc_length - overlap) / (chunk_size - overlap))
+
 Step_size = 500 - 50 = 450
+
 Số chunk = (10000-50)/450 = 22.11 -> 23 chunks
+
 > *Đáp án:* 23 chunks
 
 **Nếu overlap tăng lên 100, chunk count thay đổi thế nào? Tại sao muốn overlap nhiều hơn?**
-> *Viết 1-2 câu:* 
+> 
 Overlap tăng -> step size giảm -> số chunks tăng.
 Chúng ta muốn overlap nhiều hơn để đảm bảo ngữ cảnh ở cuối chunk này không bị cắt đứt đột ngột mà được nối tiếp sang chunk sau, giúp mô hình embedding hiểu được mối liên hệ giữa các phần của văn bản.
 ---
