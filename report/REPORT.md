@@ -13,6 +13,7 @@
 **High cosine similarity nghĩa là gì?**
 
 High cosine similarity (giá trị gần tiến tới 1) nghĩa là hai vector chỉ về cùng một hướng trong không gian đa chiều, cho thấy hai văn bản có sự tương đồng lớn về ngữ nghĩa hoặc nội dung.
+
 **Ví dụ HIGH similarity:**
 - Sentence A: "Hôm nay trời nắng rực rỡ và rất nóng."
 - Sentence B: "Thời tiết hôm nay có nắng gắt và nhiệt độ cao."
@@ -39,9 +40,8 @@ Số chunk = (10000-50)/450 = 22.11 -> 23 chunks
 > *Đáp án:* 23 chunks
 
 **Nếu overlap tăng lên 100, chunk count thay đổi thế nào? Tại sao muốn overlap nhiều hơn?**
-> 
-Overlap tăng -> step size giảm -> số chunks tăng.
-Chúng ta muốn overlap nhiều hơn để đảm bảo ngữ cảnh ở cuối chunk này không bị cắt đứt đột ngột mà được nối tiếp sang chunk sau, giúp mô hình embedding hiểu được mối liên hệ giữa các phần của văn bản.
+> Overlap tăng -> step size giảm -> số chunks tăng.
+> Chúng ta muốn overlap nhiều hơn để đảm bảo ngữ cảnh ở cuối chunk này không bị cắt đứt đột ngột mà được nối tiếp sang chunk sau, giúp mô hình embedding hiểu được mối liên hệ giữa các phần của văn bản.
 ---
 
 ## 2. Document Selection — Nhóm (10 điểm)
@@ -49,6 +49,7 @@ Chúng ta muốn overlap nhiều hơn để đảm bảo ngữ cảnh ở cuối
 **Domain:** Quản trị và Quy chế Đại học (VinUniversity)
 
 **Tại sao nhóm chọn domain này?**
+
 > Lý do:
     - Tài liệu có cấu trúc phân cấp (Chương, Điều, Khoản) rõ ràng, giúp kiểm thử khả năng giữ ngữ cảnh của các thuật toán chunking.
     - Nội dung mang tính pháp lý, đòi hỏi độ chính xác cao trong retrieval.
@@ -299,8 +300,7 @@ class LegalChunker:
 |-----------|----------|----------------------|-----------|----------|
 | 2A202600107-Lê Thị Phương | `LegalChunker` | 9.5/10 | Giữ được cấu trúc và ngữ nghĩa văn bản pháp luật, Tạo chunk có độ dài hợp lý, giàu thông tin | Phụ thuộc vào định dạng và regex, Kém hiệu quả với văn bản không chuẩn |
 | 2A202600369-Hồ Thị Tố Nhi | `StructuralLegalChunker` | 9/10 | Bảo toàn trọn vẹn ngữ cảnh của các Điều khoản, độ chính xác cao nhất cho domain Quy chế. | Có nhiều chunk hơn baseline; các Điều quá dài vẫn phải chia nhỏ qua fallback đệ quy. |
-| [Tên] | | | | |
-| [Tên] | | | | |
+
 
 **Strategy nào tốt nhất cho domain này? Tại sao?**
 > Chiến lược **LegalChunker** là tốt nhất cho domain Quy chế. Bởi vì văn bản quy phạm pháp luật được xây dựng trên đơn vị "Điều" (Article) như một khối ngữ nghĩa độc lập. Việc sử dụng Regex để tách theo Điều khoản giúp bảo toàn trọn vẹn ngữ cảnh của quy định, tránh việc bị cắt ngang ở giữa làm mất thông tin quan trọng. Kết quả Benchmark thực tế cho điểm số similarity cao nhất (0.80 - 0.90) khi truy vấn đúng vào các Điều liên quan.
@@ -449,10 +449,11 @@ UNI  (Ban hành kèm theo Quyế... | 0.790 | Không trực tiếp | Agent cần
 ## 7. What I Learned (5 điểm — Demo)
 
 **Điều hay nhất tôi học được từ thành viên khác trong nhóm:**
-> *Viết 2-3 câu:*
+Học được cách thiết kế pipeline RAG rõ ràng hơn, đặc biệt là cách tách riêng các bước chunking, embedding và retrieval thay vì gộp chung
 
 **Điều hay nhất tôi học được từ nhóm khác (qua demo):**
-> *Viết 2-3 câu:*
+
+Qua demo, mình thấy một số nhóm tối ưu tốt phần retrieval bằng cách thử nhiều chiến lược chunking khác nhau để cải thiện độ liên quan của kết quả. Đồng thời, việc họ xây prompt chặt chẽ cho LLM giúp giảm sai lệch và làm câu trả lời sát ngữ cảnh hơn rõ rệt.
 
 **Nếu làm lại, tôi sẽ thay đổi gì trong data strategy?**
 > Nếu làm lại, tôi sẽ đầu tư thêm vào bước **Data Cleaning**. Ví dụ: loại bỏ các số trang, tiêu đề đầu trang/cuối trang (header/footer) rác trước khi đưa vào chunking. Những đoạn rác này thường xuyên làm "nhiễu" vector embedding, dẫn đến việc agent đôi khi lấy nhầm các đoạn nội dung không mong muốn.
