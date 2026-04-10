@@ -298,12 +298,12 @@ class LegalChunker:
 
 | Thành viên | Strategy | Retrieval Score (/10) | Điểm mạnh | Điểm yếu |
 |-----------|----------|----------------------|-----------|----------|
-| 2A202600107-Lê Thị Phương | `LegalChunker` | 9.5/10 | Giữ được cấu trúc và ngữ nghĩa văn bản pháp luật, Tạo chunk có độ dài hợp lý, giàu thông tin | Phụ thuộc vào định dạng và regex, Kém hiệu quả với văn bản không chuẩn |
+| 2A202600107-Lê Thị Phương | `LegalChunker` | 9/10 | Giữ được cấu trúc và ngữ nghĩa văn bản pháp luật, Tạo chunk có độ dài hợp lý, giàu thông tin | Phụ thuộc vào định dạng và regex, Kém hiệu quả với văn bản không chuẩn |
 | 2A202600369-Hồ Thị Tố Nhi | `StructuralLegalChunker` | 9/10 | Bảo toàn trọn vẹn ngữ cảnh của các Điều khoản, độ chính xác cao nhất cho domain Quy chế. | Có nhiều chunk hơn baseline; các Điều quá dài vẫn phải chia nhỏ qua fallback đệ quy. |
 
 
 **Strategy nào tốt nhất cho domain này? Tại sao?**
-> Chiến lược **LegalChunker** là tốt nhất cho domain Quy chế. Bởi vì văn bản quy phạm pháp luật được xây dựng trên đơn vị "Điều" (Article) như một khối ngữ nghĩa độc lập. Việc sử dụng Regex để tách theo Điều khoản giúp bảo toàn trọn vẹn ngữ cảnh của quy định, tránh việc bị cắt ngang ở giữa làm mất thông tin quan trọng. Kết quả Benchmark thực tế cho điểm số similarity cao nhất (0.80 - 0.90) khi truy vấn đúng vào các Điều liên quan.
+> Chiến lược **LegalChunker** là tốt nhất cho domain Quy chế. Bởi vì văn bản quy phạm pháp luật được xây dựng trên đơn vị "Điều" (Article) như một khối ngữ nghĩa độc lập. Việc sử dụng Regex để tách theo Điều khoản giúp bảo toàn trọn vẹn ngữ cảnh của quy định, tránh việc bị cắt ngang ở giữa làm mất thông tin quan trọng. Kết quả Benchmark thực tế cho điểm số similarity cao nhất khi truy vấn đúng vào các Điều liên quan.
 
 ---
 
@@ -431,16 +431,14 @@ Chạy 5 benchmark queries của nhóm trên implementation cá nhân của bạ
 
 ### Kết Quả Của Tôi
 
-| # | Query | Top-1 Retrieved Chunk (tóm tắt) | Score | Relevant? | Agent Answer (tóm tắt) |
-|---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | Cơ cấu tổ chức của Trường Đại học VinUni bao gồm những thành phần nào? | QUY CHẾ TỔ CHỨC VÀ HOẠT ĐỘNG CỦA 
-TRƯỜNG ĐẠI HỌC VINUNI  (Ban hành kèm theo Quyế... | 0.784 | Có | Trả lời đúng về cơ cấu cấp Khoa/Viện. |
-| 2 | Sứ mệnh và Tầm nhìn của Trường Đại học VinUni là gì? | QUY CHẾ TỔ CHỨC VÀ HOẠT ĐỘNG CỦA TRƯỜNG ĐẠI HỌC VIN
-UNI  (Ban hành kèm theo Quyế... | 0.790 | Không trực tiếp | Agent cần thêm ngữ cảnh để trả lời đúng sứ mệnh. |   
-| 3 | Hội đồng trường có những nhiệm vụ và quyền hạn gì? | Điều 10. Hội đồng trường... | 0.774 | Có | Trả lời chính xác các nhiệm vụ của HĐT. |
-| 4 | Quyền tự chủ của Trường Đại học VinUni được quy định như thế nào? | Nhà đầu tư có trách nhiệm và quyền hạn... | 0.806 | Một phần | Tập trung vào quyền của Nhà đầu tư thay vì tự chủ. |
-| 5 | Nhà đầu tư của VinUni là ai và có những trách nhiệm, quyền hạn gì? | Điều 9. Nhà Đầu tư
- Nhà đầu tư ban đầu và là thành viên sáng ... | 0.748 | Có | Trả lời đầy đủ về vai trò của Nhà đầu tư. |
+| # | Query                                                                  | Top-1 Retrieved Chunk (tóm tắt)                                     | Score | Relevant?       | Agent Answer (tóm tắt)                                   |
+| - | ---------------------------------------------------------------------- | ------------------------------------------------------------------- | ----- | --------------- | -------------------------------------------------------- |
+| 1 | Cơ cấu tổ chức của Trường Đại học VinUni bao gồm những thành phần nào? | Cơ cấu tổ chức của một Khoa gồm Trưởng khoa và các bộ môn...        | 0.868 | Có              | Trả lời đúng về cơ cấu cấp Khoa/Viện.                    |
+| 2 | Sứ mệnh và Tầm nhìn của Trường Đại học VinUni là gì?                   | QUY CHẾ TỔ CHỨC VÀ HOẠT ĐỘNG CỦA TRƯỜNG ĐẠI HỌC VINUNI...           | 0.790 | Không trực tiếp | Agent cần thêm ngữ cảnh để trả lời đúng sứ mệnh.         |
+| 3 | Hội đồng trường có những nhiệm vụ và quyền hạn gì?                     | Điều 10. Hội đồng trường...                                         | 0.774 | Có              | Trả lời chính xác các nhiệm vụ của Hội đồng trường.      |
+| 4 | Quyền tự chủ của Trường Đại học VinUni được quy định như thế nào?      | Nhà đầu tư có trách nhiệm và quyền hạn...                           | 0.806 | Một phần        | Trả lời chưa đầy đủ, tập trung vào quyền của Nhà đầu tư. |
+| 5 | Nhà đầu tư của VinUni là ai và có những trách nhiệm, quyền hạn gì?     | Điều 9. Nhà đầu tư: Nhà đầu tư ban đầu và là thành viên sáng lập... | 0.748 | Có              | Trả lời đầy đủ về vai trò của Nhà đầu tư.                |
+
 
 **Bao nhiêu queries trả về chunk relevant trong top-3?** 4 / 5
 
