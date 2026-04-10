@@ -336,8 +336,12 @@ Chia văn bản dựa trên cấu trúc phân cấp (Chương → Điều → Kh
 ### KnowledgeBaseAgent
 
 **`answer`** — approach:
-> *Viết 2-3 câu: prompt structure? Cách inject context?*
 
+Agent thực hiện quy trình RAG bằng cách truy vấn EmbeddingStore để lấy top-k đoạn văn liên quan đến câu hỏi. Các đoạn này được tổng hợp thành context có đánh số và kèm metadata để hỗ trợ truy xuất thông tin rõ ràng.
+
+Sau đó, context và câu hỏi được đưa vào prompt theo cấu trúc rõ ràng (ngữ cảnh + câu hỏi + yêu cầu chỉ trả lời dựa trên context), rồi gửi tới LLM để sinh câu trả lời.
+
+Vai trò của agent là cầu nối giữa retrieval và generation, giúp tăng độ chính xác và giảm hiện tượng “hallucination” bằng cách ép mô hình chỉ dựa trên dữ liệu đã truy xuất.
 ### Test Results
 
 ```
@@ -426,11 +430,14 @@ Chạy 5 benchmark queries của nhóm trên implementation cá nhân của bạ
 
 | # | Query | Top-1 Retrieved Chunk (tóm tắt) | Score | Relevant? | Agent Answer (tóm tắt) |
 |---|-------|--------------------------------|-------|-----------|------------------------|
-| 1 | Cơ cấu tổ chức của Trường Đại học VinUni bao gồm những thành phần nào? | Cơ cấu tổ chức của một Khoa gồm Trưởng khoa và các bộ môn... | 0.868 | Có | Trả lời đúng về cơ cấu cấp Khoa/Viện. |
-| 2 | Sứ mệnh và Tầm nhìn của Trường Đại học VinUni là gì? | ...và quyết định của Hội đồng trường;... | 0.719 | Không trực tiếp | Agent cần thêm ngữ cảnh để trả lời đúng sứ mệnh. |
-| 3 | Hội đồng trường có những nhiệm vụ và quyền hạn gì? | 2. Nhiệm vụ và quyền hạn của Hội đồng trường:... | 0.893 | Có | Trả lời chính xác các nhiệm vụ của HĐT. |
+| 1 | Cơ cấu tổ chức của Trường Đại học VinUni bao gồm những thành phần nào? | QUY CHẾ TỔ CHỨC VÀ HOẠT ĐỘNG CỦA 
+TRƯỜNG ĐẠI HỌC VINUNI  (Ban hành kèm theo Quyế... | 0.784 | Có | Trả lời đúng về cơ cấu cấp Khoa/Viện. |
+| 2 | Sứ mệnh và Tầm nhìn của Trường Đại học VinUni là gì? | QUY CHẾ TỔ CHỨC VÀ HOẠT ĐỘNG CỦA TRƯỜNG ĐẠI HỌC VIN
+UNI  (Ban hành kèm theo Quyế... | 0.790 | Không trực tiếp | Agent cần thêm ngữ cảnh để trả lời đúng sứ mệnh. |   
+| 3 | Hội đồng trường có những nhiệm vụ và quyền hạn gì? | Điều 10. Hội đồng trường... | 0.774 | Có | Trả lời chính xác các nhiệm vụ của HĐT. |
 | 4 | Quyền tự chủ của Trường Đại học VinUni được quy định như thế nào? | Nhà đầu tư có trách nhiệm và quyền hạn... | 0.806 | Một phần | Tập trung vào quyền của Nhà đầu tư thay vì tự chủ. |
-| 5 | Nhà đầu tư của VinUni là ai và có những trách nhiệm, quyền hạn gì? | Nhà đầu tư có trách nhiệm và quyền hạn như được quy định... | 0.845 | Có | Trả lời đầy đủ về vai trò của Nhà đầu tư. |
+| 5 | Nhà đầu tư của VinUni là ai và có những trách nhiệm, quyền hạn gì? | Điều 9. Nhà Đầu tư
+ Nhà đầu tư ban đầu và là thành viên sáng ... | 0.748 | Có | Trả lời đầy đủ về vai trò của Nhà đầu tư. |
 
 **Bao nhiêu queries trả về chunk relevant trong top-3?** 4 / 5
 
